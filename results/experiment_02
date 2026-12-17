@@ -1,0 +1,43 @@
+# AeroTwin – PINN Experiment 02
+
+## Objective
+To improve the prediction accuracy of the Physics-Informed Neural Network by normalizing the temperature output and improving the training process.
+
+## Model Configuration
+- Framework: PyTorch
+- Architecture: Fully connected neural network
+- Input: x, y, z, t
+- Output: Normalized temperature
+- Hidden layers: 4
+- Neurons per hidden layer: 64
+- Activation: Tanh
+- Optimizer: Adam
+- Learning rate: 0.001
+- Training epochs: 5000
+- Physics equation: 3D heat conduction equation
+- Training domain: Normalized unit cube
+
+## Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Final training loss | 0.00033841 |
+| Physics residual MSE | 0.00011941 |
+| Reference solution MSE | 0.51107 |
+| Reference solution MAE | 0.56969 |
+
+## Temperature Statistics
+
+| Measurement | Predicted | Reference |
+|---|---:|---:|
+| Minimum | 297.6575 | 300.0003 |
+| Maximum | 394.7504 | 393.8041 |
+| Mean | 321.8366 | 321.6793 |
+
+## Observation
+Temperature normalization substantially improved the model's ability to learn the spatial temperature distribution. Unlike the first experiment, the model no longer produces an approximately constant temperature prediction.
+
+The physics residual remains relatively small, while reference prediction error has decreased substantially.
+
+## Limitation
+This experiment uses a synthetic analytical reference solution on a normalized cubic domain. It does not yet represent an experimentally validated turbine blade simulation.
