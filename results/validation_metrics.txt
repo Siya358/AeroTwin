@@ -1,0 +1,17 @@
+
+AEROTWIN - PINN VALIDATION REPORT
+=================================
+
+1. PDE VALIDATION
+Physics Residual MSE: 0.00012044
+
+2. BOUNDARY CONDITION VALIDATION
+Boundary Temperature MSE: 1.02454676
+Boundary Temperature MAE: 0.80679637
+
+3. INITIAL CONDITION VALIDATION
+Initial Temperature MSE: 0.86312467
+Initial Temperature MAE: 0.75895870
+
+All temperature errors are in physical temperature units.
+PDE residual is in normalized solution units per unit time.
