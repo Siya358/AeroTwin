@@ -1,0 +1,33 @@
+
+{
+  "project": "AeroTwin",
+  "experiment": "3D Transient Heat Equation PINN",
+  "random_seed": 42,
+  "model": {
+    "input_features": 4,
+    "output_features": 1,
+    "hidden_layers": 4,
+    "neurons_per_layer": 64,
+    "activation": "Tanh"
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "epochs": 5000,
+    "collocation_points": 512,
+    "boundary_points": 256,
+    "initial_points": 256
+  },
+  "physics": {
+    "thermal_diffusivity": 0.01,
+    "base_temperature": 300.0,
+    "temperature_amplitude": 100.0,
+    "domain": [0, 1]
+  },
+  "validation": {
+    "reference_mse": 0.44767,
+    "reference_mae_kelvin": 0.53217,
+    "physics_residual_mse": 0.00011839
+  },
+  "notes": "Synthetic unit-cube benchmark. Not yet validated on realistic turbine blade geometry."
+}
