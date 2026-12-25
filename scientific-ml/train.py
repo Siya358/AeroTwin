@@ -1,9 +1,12 @@
 
 import os
+import csv
 import torch
+import matplotlib.pyplot as plt
+
+from pathlib import Path
 
 from pinn_model import PINN
-
 from heat_equation import exact_temperature
 
 from collocation_points import (
@@ -32,14 +35,26 @@ def train():
 
     epochs = 5000
 
-    os.makedirs("checkpoints", exist_ok=True)
+    project_root = Path(__file__).resolve().parent.parent
+    checkpoint_dir = Path("checkpoints")
+    results_dir = project_root / "results"
+
+    checkpoint_dir.mkdir(exist_ok=True)
+    results_dir.mkdir(exist_ok=True)
+
+    # Store loss values from every epoch
+    history = {
+        "epoch": [],
+        "total_loss": [],
+        "physics_loss": [],
+        "boundary_loss": [],
+        "initial_loss": []
+    }
 
     for epoch in range(epochs):
 
         physics_points = generate_collocation_points(512)
-
         boundary_points = generate_boundary_points(256)
-
         initial_points = generate_initial_points(256)
 
         initial_target = exact_temperature(
@@ -64,32 +79,81 @@ def train():
         )
 
         total_loss = (
-            physics_loss
-            + boundary_loss
-            + initial_loss
+            physics_loss + boundary_loss + initial_loss
         )
 
         total_loss.backward()
-
         optimizer.step()
 
-        if (epoch + 1) % 500 == 0:
+        # Record losses
+        history["epoch"].append(epoch + 1)
+        history["total_loss"].append(total_loss.item())
+        history["physics_loss"].append(physics_loss.item())
+        history["boundary_loss"].append(boundary_loss.item())
+        history["initial_loss"].append(initial_loss.item())
 
+        if (epoch + 1) % 500 == 0:
             print(
                 f"Epoch {epoch + 1}/{epochs} | "
-                f"Total Loss: {total_loss.item():.8f} | "
-                f"Physics Loss: {physics_loss.item():.8f} | "
-                f"Boundary Loss: {boundary_loss.item():.8f} | "
-                f"Initial Loss: {initial_loss.item():.8f}"
+                f"Total: {total_loss.item():.8f} | "
+                f"Physics: {physics_loss.item():.8f} | "
+                f"Boundary: {boundary_loss.item():.8f} | "
+                f"Initial: {initial_loss.item():.8f}"
             )
 
+    # Save trained model
     torch.save(
         model.state_dict(),
-        "checkpoints/pinn_model.pth"
+        checkpoint_dir / "pinn_model.pth"
     )
 
+    # Save training history as CSV
+    csv_path = results_dir / "training_history.csv"
+
+    with open(csv_path, "w", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=history.keys()
+        )
+        writer.writeheader()
+
+        for i in range(epochs):
+            writer.writerow({
+                key: history[key][i]
+                for key in history
+            })
+
+    # Plot convergence curves
+    plt.figure(figsize=(12, 7))
+
+    for key in [
+        "total_loss",
+        "physics_loss",
+        "boundary_loss",
+        "initial_loss"
+    ]:
+        plt.plot(
+            history["epoch"],
+            history[key],
+            label=key.replace("_", " ").title()
+        )
+
+    plt.xlabel("Training Epoch")
+    plt.ylabel("Loss")
+    plt.title("AeroTwin PINN Training Convergence")
+    plt.yscale("log")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+
+    graph_path = results_dir / "training_convergence.png"
+    plt.savefig(graph_path, dpi=300)
+    plt.close()
+
     print("\nTraining completed!")
-    print("Model saved successfully.")
+    print("Model saved:", checkpoint_dir / "pinn_model.pth")
+    print("Training history:", csv_path)
+    print("Convergence graph:", graph_path)
 
 
 if __name__ == "__main__":
