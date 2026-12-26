@@ -1,0 +1,8 @@
+{
+    "number_of_points": 2000,
+    "residual_mse": 0.00012305067502893507,
+    "mean_absolute_residual": 0.008169390261173248,
+    "maximum_absolute_residual": 0.049101244658231735,
+    "residual_standard_deviation": 0.011040057986974716,
+    "residual_95th_percentile": 0.02426520362496376
+}
