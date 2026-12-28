@@ -1,14 +1,8 @@
-
 import torch
 from heat_equation import ALPHA
-
-
 def calculate_physics_loss(model, points):
-
     points = points.clone().detach().requires_grad_(True)
-
     u = model(points)
-
     first_derivatives = torch.autograd.grad(
         u.sum(),
         points,

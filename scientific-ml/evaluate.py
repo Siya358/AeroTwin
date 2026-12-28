@@ -1,22 +1,13 @@
-
 import torch
-
 from pinn_model import PINN
-
 from heat_equation import (
     exact_temperature,
     denormalize_temperature
 )
-
 from collocation_points import generate_collocation_points
-
 from physics_loss import calculate_physics_loss
-
-
 def evaluate():
-
     model = PINN()
-
     model.load_state_dict(
         torch.load(
             "checkpoints/pinn_model.pth",

@@ -1,13 +1,8 @@
-
 import torch
 import math
-
 ALPHA = 0.01
-
 BASE_TEMPERATURE = 300.0
 TEMPERATURE_AMPLITUDE = 100.0
-
-
 def exact_temperature(x, y, z, t):
     """
     Analytical normalized solution of the
@@ -16,7 +11,6 @@ def exact_temperature(x, y, z, t):
     Output u is normalized temperature.
     Physical temperature = 300 + 100*u.
     """
-
     decay = torch.exp(
         -3.0 * math.pi**2 * ALPHA * t
     )

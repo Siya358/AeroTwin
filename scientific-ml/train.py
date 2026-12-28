@@ -1,20 +1,16 @@
-
 import os
 import csv
 import torch
 import matplotlib.pyplot as plt
 
 from pathlib import Path
-
 from pinn_model import PINN
 from heat_equation import exact_temperature
-
 from collocation_points import (
     generate_collocation_points,
     generate_boundary_points,
     generate_initial_points
 )
-
 from physics_loss import (
     calculate_physics_loss,
     calculate_boundary_loss,
